@@ -1,0 +1,213 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\PROJECTS\\EREAD\\EREAD\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\readerpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\readerpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\readerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\readerpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\viewmodels\\readerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:viewmodels\\readerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\viewmodels\\libraryviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:viewmodels\\libraryviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\librarypage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\librarypage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\librarypage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\librarypage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\controls\\barchartview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:controls\\barchartview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\statspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\statspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|c:\\projects\\eread\\eread\\views\\statspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F815EA5C-DFEF-24A7-9C1E-F9CF15E0430D}|EREAD.csproj|solutionrelative:views\\statspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ReaderViewModel.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\ViewModels\\ReaderViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ReaderViewModel.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\ViewModels\\ReaderViewModel.cs",
+              "RelativeToolTip": "ViewModels\\ReaderViewModel.cs",
+              "ViewState": "AgIAAPcCAAAAAAAAAAAmwBsDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-09T00:45:02.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "MauiProgram.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\MauiProgram.cs",
+              "RelativeToolTip": "MauiProgram.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T23:58:32.823Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ReaderPage.xaml.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\ReaderPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\ReaderPage.xaml.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\ReaderPage.xaml.cs",
+              "RelativeToolTip": "Views\\ReaderPage.xaml.cs",
+              "ViewState": "AgIAAHYCAAAAAAAAAAAmwJoCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T22:25:54.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReaderPage.xaml",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\ReaderPage.xaml",
+              "RelativeDocumentMoniker": "Views\\ReaderPage.xaml",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\ReaderPage.xaml",
+              "RelativeToolTip": "Views\\ReaderPage.xaml",
+              "ViewState": "AgIAAHsBAAAAAAAAAAAmwJ8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-08T22:25:40.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LibraryViewModel.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\ViewModels\\LibraryViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\LibraryViewModel.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\ViewModels\\LibraryViewModel.cs",
+              "RelativeToolTip": "ViewModels\\LibraryViewModel.cs",
+              "ViewState": "AgIAALUAAAAAAAAAAAAowLkAAABtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T21:08:45.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "LibraryPage.xaml.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\LibraryPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\LibraryPage.xaml.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\LibraryPage.xaml.cs",
+              "RelativeToolTip": "Views\\LibraryPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T21:08:32.242Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BarChartView.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Controls\\BarChartView.cs",
+              "RelativeDocumentMoniker": "Controls\\BarChartView.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Controls\\BarChartView.cs",
+              "RelativeToolTip": "Controls\\BarChartView.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAIwH4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T20:47:59.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "StatsPage.xaml.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\StatsPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\StatsPage.xaml.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\StatsPage.xaml.cs",
+              "RelativeToolTip": "Views\\StatsPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T20:16:19.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LibraryPage.xaml",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\LibraryPage.xaml",
+              "RelativeDocumentMoniker": "Views\\LibraryPage.xaml",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\LibraryPage.xaml",
+              "RelativeToolTip": "Views\\LibraryPage.xaml",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAIwLsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-08T19:54:56.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "StatsPage.xaml",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\StatsPage.xaml",
+              "RelativeDocumentMoniker": "Views\\StatsPage.xaml",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\Views\\StatsPage.xaml",
+              "RelativeToolTip": "Views\\StatsPage.xaml",
+              "ViewState": "AgIAALgAAAAAAAAAAAAIwN0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-08T19:54:45.82Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainPage.xaml.cs",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\MainPage.xaml.cs",
+              "RelativeDocumentMoniker": "MainPage.xaml.cs",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\MainPage.xaml.cs",
+              "RelativeToolTip": "MainPage.xaml.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAIwNYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-08T18:23:38.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainPage.xaml",
+              "DocumentMoniker": "C:\\PROJECTS\\EREAD\\EREAD\\MainPage.xaml",
+              "RelativeDocumentMoniker": "MainPage.xaml",
+              "ToolTip": "C:\\PROJECTS\\EREAD\\EREAD\\MainPage.xaml",
+              "RelativeToolTip": "MainPage.xaml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADMAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-08T18:23:23.898Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

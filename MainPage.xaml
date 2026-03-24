@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EREAD.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{DynamicResource PageBackgroundColor}"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+
+        <!-- Liquid-glass brushes (адаптивные под тему) -->
+        <LinearGradientBrush x:Key="DockGlassLight" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#CCFFFFFF" Offset="0.0" />
+            <GradientStop Color="#99FFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="DockGlassDark" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#22FFFFFF" Offset="0.0" />
+            <GradientStop Color="#12FFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <!-- Сцена -->
+        <AbsoluteLayout x:Name="Stage" BackgroundColor="Transparent">
+            <AbsoluteLayout.GestureRecognizers>
+                <PanGestureRecognizer PanUpdated="Stage_PanUpdated" />
+            </AbsoluteLayout.GestureRecognizers>
+
+            <ContentView x:Name="HostLeft"
+                         AbsoluteLayout.LayoutBounds="0,0,1,1"
+                         AbsoluteLayout.LayoutFlags="All" />
+            <ContentView x:Name="HostCenter"
+                         AbsoluteLayout.LayoutBounds="0,0,1,1"
+                         AbsoluteLayout.LayoutFlags="All" />
+            <ContentView x:Name="HostRight"
+                         AbsoluteLayout.LayoutBounds="0,0,1,1"
+                         AbsoluteLayout.LayoutFlags="All" />
+        </AbsoluteLayout>
+
+        <!-- Dock: стеклянный, поверх контента. НИКАКИХ свайп-оверлеев, чтобы не блокировать клики -->
+        <Border x:Name="Dock"
+        HeightRequest="66"
+        WidthRequest="200"
+        StrokeThickness="1"
+        Stroke="{AppThemeBinding Light=#33000000, Dark=#22FFFFFF}"
+        Background="{AppThemeBinding Light=#E6FFFFFF, Dark={StaticResource DockGlassDark}}"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        StrokeShape="RoundRectangle 33"
+        Padding="12,10"
+        Margin="0,0,0,16">
+
+            <Border.Shadow>
+                <Shadow Radius="18" Opacity="0.22" Offset="0,10" />
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <PanGestureRecognizer PanUpdated="Dock_PanUpdated" />
+            </Border.GestureRecognizers>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+
+                <Border x:Name="BtnStats"
+                        Grid.Column="0"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                        Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                        StrokeShape="RoundRectangle 20"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnStatsTapped"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="📊" FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <Border x:Name="BtnLibrary"
+                        Grid.Column="1"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                        Background="{AppThemeBinding Light=#18FFFFFF, Dark=#12FFFFFF}"
+                        StrokeShape="RoundRectangle 20"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLibraryTapped"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="📚" FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <Border x:Name="BtnSettings"
+                        Grid.Column="2"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                        Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                        StrokeShape="RoundRectangle 20"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSettingsTapped"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="⚙" FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

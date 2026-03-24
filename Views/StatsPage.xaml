@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:EREAD.Controls"
+    x:Class="EREAD.Views.StatsPage"
+    Title="Статистика"
+    BackgroundColor="{DynamicResource PageBackgroundColor}"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <!-- Градиент теперь следует теме -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#0A0A0A}" Offset="0.0" />
+                <GradientStop Color="{AppThemeBinding Light=#F3F3F3, Dark=#000000}" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="22,18" Spacing="18">
+
+                <Label Text="Ваша статистика"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource PrimaryTextColor}" />
+
+                <!-- Большая карточка -->
+                <Border StrokeThickness="1"
+                        Stroke="{DynamicResource CardBorderColor}"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 26"
+                        Padding="18">
+                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+
+                        <Label Text="{Binding BigValue}"
+                               HorizontalOptions="Center"
+                               FontSize="56"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}"/>
+
+                        <Label Grid.Row="1"
+                               Text="{Binding BigValueCaption}"
+                               HorizontalOptions="Center"
+                               FontSize="16"
+                               TextColor="{DynamicResource SecondaryTextColor}"/>
+
+                        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,6,0,0">
+
+                            <Border StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    BackgroundColor="{Binding WeekTabBg}"
+                                    Padding="12,10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetPeriodCommand}" CommandParameter="Week"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="Неделя"
+                                       HorizontalOptions="Center"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding WeekTabText}"/>
+                            </Border>
+
+                            <Border Grid.Column="1"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    BackgroundColor="{Binding MonthTabBg}"
+                                    Padding="12,10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetPeriodCommand}" CommandParameter="Month"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="Месяц"
+                                       HorizontalOptions="Center"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding MonthTabText}"/>
+                            </Border>
+
+                            <Border Grid.Column="2"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    BackgroundColor="{Binding YearTabBg}"
+                                    Padding="12,10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SetPeriodCommand}" CommandParameter="Year"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="Год"
+                                       HorizontalOptions="Center"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding YearTabText}"/>
+                            </Border>
+
+                        </Grid>
+
+                    </Grid>
+                </Border>
+
+                <!-- Малые карточки -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+
+                    <Border StrokeThickness="1"
+                            Stroke="{DynamicResource CardBorderColor}"
+                            BackgroundColor="{DynamicResource CardBackgroundColor}"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding TotalTimeValue}"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Label Text="Общее время"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            StrokeThickness="1"
+                            Stroke="{DynamicResource CardBorderColor}"
+                            BackgroundColor="{DynamicResource CardBackgroundColor}"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding BooksFinishedValue}"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Label Text="Книг"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            StrokeThickness="1"
+                            Stroke="{DynamicResource CardBorderColor}"
+                            BackgroundColor="{DynamicResource CardBackgroundColor}"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding AvgPerDayValue}"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Label Text="В среднем за день"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            StrokeThickness="1"
+                            Stroke="{DynamicResource CardBorderColor}"
+                            BackgroundColor="{DynamicResource CardBackgroundColor}"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding StreakValue}"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"/>
+                            <Label Text="Дней подряд"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- График -->
+                <Border StrokeThickness="1"
+                        Stroke="{DynamicResource CardBorderColor}"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding ChartTitle}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}"/>
+
+                        <controls:BarChartView HeightRequest="170"
+                                               Items="{Binding ChartBars}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Любимая книга -->
+                <Border StrokeThickness="1"
+                        Stroke="{DynamicResource CardBorderColor}"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="16">
+                    <Grid ColumnDefinitions="80,*" ColumnSpacing="14">
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                BackgroundColor="{DynamicResource SurfaceColor}"
+                                HeightRequest="110"
+                                WidthRequest="80">
+                            <Image Source="{Binding FavoriteBookCover}"
+                                   Aspect="AspectFill"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Ваша любимая книга"
+                                   FontSize="13"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                            <Label Text="{Binding FavoriteBookTitle}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="2"/>
+                            <Label Text="{Binding FavoriteBookMeta}"
+                                   FontSize="13"
+                                   TextColor="{DynamicResource SecondaryTextColor}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

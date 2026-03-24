@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application x:Class="EREAD.App"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ✅ Дефолтные значения (Dark). ThemeService перезапишет при старте -->
+            <Color x:Key="PageBackgroundColor">#121212</Color>
+            <Color x:Key="SurfaceColor">#171717</Color>
+
+            <Color x:Key="CardBackgroundColor">#1E1E1E</Color>
+            <Color x:Key="CardBorderColor">#2A2A2A</Color>
+
+            <Color x:Key="PrimaryTextColor">#EDEDED</Color>
+            <Color x:Key="SecondaryTextColor">#9A9A9A</Color>
+
+            <Color x:Key="FabBackgroundColor">#7A5CFF</Color>
+            <Color x:Key="FabForegroundColor">#FFFFFF</Color>
+
+            <Color x:Key="DangerColor">#8B0000</Color>
+
+            <!-- ✅ Reader (Chrome + BottomSheet overlay). По умолчанию под Dark -->
+            <Color x:Key="ReaderChromeBackgroundColor">#E6121212</Color>
+            <!-- почти непрозрачный -->
+            <Color x:Key="ReaderChromeButtonBackgroundColor">#CC1E1E1E</Color>
+            <Color x:Key="ReaderChromeButtonForegroundColor">#FFFFFF</Color>
+            <Color x:Key="ReaderChromeSecondaryTextColor">#B39A9A9A</Color>
+
+            <Color x:Key="ReaderOverlayBackgroundColor">#E01A1A1A</Color>
+            <!-- полупрозрачная панель -->
+            <Color x:Key="ReaderOverlayStrokeColor">#802A2A2A</Color>
+
+            <Color x:Key="ReaderOverlayItemBackgroundColor">#B3141414</Color>
+            <Color x:Key="ReaderOverlayItemTextColor">#EDEDED</Color>
+            <Color x:Key="ReaderOverlayHandleColor">#996A6A6A</Color>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

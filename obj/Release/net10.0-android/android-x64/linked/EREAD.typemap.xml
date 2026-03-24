@@ -1,0 +1,8 @@
+<api type="release" assembly-name="EREAD" mvid="dc33ff56e33648d6a1dc46e0c676a0b7">
+  <module assembly-name="EREAD" mvid="dc33ff56e33648d6a1dc46e0c676a0b7" mvid-bytes="Vv8z3Dbj1kih3Ebgxnagtw==">
+    <types-scratch>
+      <entry key="crc64e7c08e50edbf5070/MainActivity" java-name="crc64e7c08e50edbf5070/MainActivity" managed-type-name="EREAD.MainActivity" token="33554450" />
+      <entry key="crc64e7c08e50edbf5070/MainApplication" java-name="crc64e7c08e50edbf5070/MainApplication" managed-type-name="EREAD.MainApplication" token="33554451" />
+    </types-scratch>
+  </module>
+</api>

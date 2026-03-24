@@ -1,0 +1,527 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="EREAD.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Настройки"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+	<Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="12">
+
+		<!-- Top bar -->
+		<Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto"
+              VerticalOptions="Center">
+			<Button Text="←"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    Padding="0"
+                    CornerRadius="22"
+                    BackgroundColor="{DynamicResource SurfaceColor}"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Command="{Binding BackCommand}" />
+
+			<Label Grid.Column="1"
+                   Text="Настройки"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+
+			<BoxView Grid.Column="2"
+                     WidthRequest="44"
+                     HeightRequest="44"
+                     Opacity="0" />
+		</Grid>
+
+		<ScrollView Grid.Row="1">
+			<VerticalStackLayout Spacing="14">
+
+				<!-- 0) Профиль -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="4">
+
+						<Border WidthRequest="46"
+                                HeightRequest="46"
+                                StrokeThickness="0"
+                                BackgroundColor="{DynamicResource SurfaceColor}"
+                                StrokeShape="RoundRectangle 23"
+                                VerticalOptions="Start"
+                                HorizontalOptions="Start">
+							<Label Text="👤"
+                                   FontSize="20"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   TextColor="{DynamicResource PrimaryTextColor}" />
+						</Border>
+
+						<Label Grid.Column="1"
+                               Text="{Binding ProfileTitle}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+
+						<Label Grid.Column="1"
+                               Grid.Row="1"
+                               Text="{Binding ProfileSubtitle}"
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}" />
+					</Grid>
+				</Border>
+
+				<!-- SECTION: Внешний вид -->
+				<Label Text="Внешний вид"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       Margin="4,4,0,0"/>
+
+				<!-- 1) Тема -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="6"
+                          ColumnSpacing="12">
+
+						<Label Text="Тема"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}"
+                               VerticalOptions="Center" />
+
+						<Picker Grid.Column="1"
+                                Title="Выбрать"
+                                ItemsSource="{Binding ThemeOptions}"
+                                SelectedIndex="{Binding ThemeSelectedIndex}"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center"/>
+
+						<Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="{Binding ThemeStatusText}"
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}" />
+					</Grid>
+				</Border>
+
+				<!-- 2) Акцент -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<VerticalStackLayout Spacing="12">
+
+						<!-- Header row -->
+						<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+							<Label Text="Акцентный цвет"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryTextColor}"
+                                   VerticalOptions="Center" />
+
+							<Button Text="Палитра…"
+                                    Padding="12,6"
+                                    CornerRadius="12"
+                                    BackgroundColor="{DynamicResource SurfaceColor}"
+                                    TextColor="{DynamicResource PrimaryTextColor}"
+                                    Command="{Binding PickAccentCommand}" />
+						</Grid>
+
+						<!-- Status pill (окрашивается в выбранный цвет) -->
+						<Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{Binding AccentPreviewBrush}"
+                                Padding="10,8">
+
+							<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
+								<BoxView WidthRequest="10"
+                                         HeightRequest="10"
+                                         CornerRadius="5"
+                                         BackgroundColor="White"
+                                         Opacity="0.85"
+                                         VerticalOptions="Center"/>
+
+								<Label Grid.Column="1"
+                                       Text="{Binding AccentStatusText}"
+                                       FontSize="12"
+                                       TextColor="White"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="TailTruncation"/>
+							</Grid>
+						</Border>
+
+						<!-- Quick 8 colors (горизонтальный скролл) -->
+						<ScrollView Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never">
+							<HorizontalStackLayout Spacing="10">
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#512BD4"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#512BD4"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent1Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#0A84FF"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#0A84FF"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent2Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#34C759"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#34C759"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent3Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#FF9500"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#FF9500"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent4Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#FF2D55"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#FF2D55"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent5Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#FF3B30"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#FF3B30"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent6Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#00C7BE"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#00C7BE"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent7Selected}" />
+								</Grid>
+
+								<Grid WidthRequest="34" HeightRequest="34">
+									<Border StrokeThickness="1"
+                                            Stroke="{DynamicResource CardBorderColor}"
+                                            BackgroundColor="#8E8E93"
+                                            StrokeShape="RoundRectangle 12">
+										<Border.GestureRecognizers>
+											<TapGestureRecognizer Command="{Binding SetAccentCommand}" CommandParameter="#8E8E93"/>
+										</Border.GestureRecognizers>
+									</Border>
+
+									<Label Text="✓"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsAccent8Selected}" />
+								</Grid>
+
+								<Button Text="Сброс"
+                                        Padding="12,6"
+                                        CornerRadius="12"
+                                        BackgroundColor="{DynamicResource SurfaceColor}"
+                                        TextColor="{DynamicResource PrimaryTextColor}"
+                                        Command="{Binding ResetAccentCommand}" />
+
+							</HorizontalStackLayout>
+						</ScrollView>
+
+						<Label Text="Быстрый выбор (8 цветов) или открой палитру для полного списка."
+                               FontSize="11"
+                               TextColor="{DynamicResource SecondaryTextColor}"
+                               LineBreakMode="WordWrap"/>
+					</VerticalStackLayout>
+				</Border>
+
+				<!-- SECTION: Чтение -->
+				<Label Text="Чтение"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       Margin="4,4,0,0"/>
+
+				<!-- 4) Стиль чтения -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="6"
+                          ColumnSpacing="12">
+
+						<Label Text="Стиль чтения"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}"
+                               VerticalOptions="Center"/>
+
+						<Picker Grid.Column="1"
+                                Title="Выбрать"
+                                ItemsSource="{Binding ReadingStyleOptions}"
+                                SelectedIndex="{Binding ReadingStyleSelectedIndex}"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center"/>
+
+						<Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="При вертикальной прокрутке эффект перелистывания недоступен."
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}"
+                               LineBreakMode="WordWrap"/>
+					</Grid>
+				</Border>
+
+				<!-- 3) Стиль перелистывания -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="6"
+                          ColumnSpacing="12">
+
+						<Label Text="Стиль перелистывания"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}"
+                               VerticalOptions="Center"/>
+
+						<Picker Grid.Column="1"
+                                Title="Выбрать"
+                                ItemsSource="{Binding PageFlipOptions}"
+                                SelectedIndex="{Binding PageFlipSelectedIndex}"
+                                IsEnabled="{Binding IsPageFlipEnabled}"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center"/>
+
+						<Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="Нет / Стандартный / Книжный / Размытие"
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}"
+                               LineBreakMode="WordWrap"/>
+					</Grid>
+				</Border>
+
+				<!-- 5) Другие настройки (заглушка) -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<VerticalStackLayout Spacing="6">
+						<Label Text="Другие настройки"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+						<Label Text="Позже добавим настройки чтения: шрифт, интервалы, поля и т.п."
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}"
+                               LineBreakMode="WordWrap"/>
+					</VerticalStackLayout>
+				</Border>
+
+				<!-- SECTION: Данные -->
+				<Label Text="Данные"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       Margin="4,4,0,0"/>
+
+				<Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+
+					<Button Text="Очистить кеш"
+                            Grid.Column="0"
+                            CornerRadius="14"
+                            Padding="14"
+                            BackgroundColor="{DynamicResource SurfaceColor}"
+                            TextColor="{DynamicResource PrimaryTextColor}"
+                            Command="{Binding ClearCacheCommand}" />
+
+					<Button Text="Удалить все книги"
+                            Grid.Column="1"
+                            CornerRadius="14"
+                            Padding="14"
+                            BackgroundColor="{DynamicResource DangerColor}"
+                            TextColor="White"
+                            Command="{Binding DeleteAllBooksCommand}" />
+				</Grid>
+
+				<!-- SECTION: Информация -->
+				<Label Text="Информация"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       Margin="4,4,0,0"/>
+
+				<!-- 8) О приложении -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<VerticalStackLayout Spacing="6">
+						<Label Text="О приложении"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+						<Label Text="TP&amp;MG Community"
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}" />
+					</VerticalStackLayout>
+				</Border>
+
+				<!-- 9) Поддержка -->
+				<Border Stroke="{DynamicResource CardBorderColor}"
+                        StrokeThickness="1"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="14">
+
+					<Grid ColumnDefinitions="*,Auto"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="6"
+                          ColumnSpacing="12">
+
+						<Label Text="Поддержка"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryTextColor}" />
+
+						<Button Grid.Column="1"
+                                Text="Открыть"
+                                Padding="12,6"
+                                CornerRadius="12"
+                                BackgroundColor="{DynamicResource SurfaceColor}"
+                                TextColor="{DynamicResource PrimaryTextColor}"
+                                Command="{Binding OpenSupportCommand}"/>
+
+						<Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="https://t.me/jrwolw"
+                               FontSize="12"
+                               TextColor="{DynamicResource SecondaryTextColor}"
+                               LineBreakMode="TailTruncation"/>
+					</Grid>
+				</Border>
+
+				<BoxView HeightRequest="6" Opacity="0"/>
+			</VerticalStackLayout>
+		</ScrollView>
+	</Grid>
+</ContentPage>

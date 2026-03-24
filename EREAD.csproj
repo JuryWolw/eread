@@ -1,0 +1,84 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>EREAD</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<ApplicationTitle>EREAD</ApplicationTitle>
+		<ApplicationId>com.companyname.eread</ApplicationId>
+
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- Чтобы не было проблем со страницей свойств и чтобы отладка ставила APK -->
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+
+		<PackageIcon></PackageIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Шрифты для MAUI UI (Label / XAML) -->
+		<MauiFont Include="Resources\Fonts\**\*.*" />
+
+		<!-- Те же шрифты как Assets, чтобы их можно было читать через OpenAppPackageFileAsync("Fonts/<file>") -->
+		<!-- ВАЖНО: LogicalName должен быть со слешем "/" -->
+		<MauiAsset Include="Resources\Fonts\**\*.*" LogicalName="Fonts/%(Filename)%(Extension)" />
+
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="VersOne.Epub" Version="3.2.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Update="Resources\Styles\Theme.Dark.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Resources\Styles\Theme.Light.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\AccentPickerPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\SettingsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\StatsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Неиспользуемые (устаревшие) классы: исключаем из компиляции, чтобы не путались -->
+		<Compile Remove="Services\EpubService.cs" />
+		<Compile Remove="Services\ReadingProgressService.cs" />
+		<Compile Remove="Models\EpubBasicInfo.cs" />
+		<Compile Remove="Models\EpubChapter.cs" />
+		<Compile Remove="Models\ReaderColorOption.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Resources\Images\icon.png">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
+	</ItemGroup>
+
+</Project>

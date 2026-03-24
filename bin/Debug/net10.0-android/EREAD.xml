@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EREAD</name>
+    </assembly>
+    <members>
+        <member name="M:EREAD.Helpers.AccentColorService.ApplySavedAccentToResources(System.String)">
+            <summary>
+            Применяет сохранённый акцент в ресурсы приложения.
+            Если акцент "default" — ставит дефолтный под текущую тему.
+            </summary>
+        </member>
+        <member name="M:EREAD.Helpers.ThemeService.GetEffectiveThemeKey">
+            <summary>
+            Возвращает реальную тему, которую нужно применить к ресурсам (dark/light),
+            даже если пользователь выбрал system.
+            </summary>
+        </member>
+        <member name="T:EREAD.ServiceHelper">
+            <summary>
+            Маленький Service Locator на случай, когда MAUI создаёт страницы через XAML/Activator,
+            а не через DI (ShellContent DataTemplate / RegisterRoute).
+            </summary>
+        </member>
+        <member name="T:EREAD.Services.FontInstallService">
+            <summary>
+            Копирует шрифты из AppPackage (Resources/Fonts как MauiAsset с LogicalName "Fonts/...") в
+            FileSystem.AppDataDirectory/fonts, чтобы их можно было использовать внутри WebView через base64 data-uri.
+            </summary>
+        </member>
+        <member name="T:EREAD.Services.HtmlSanitizer">
+            <summary>
+            Очень консервативная санитизация HTML-фрагментов из EPUB.
+            Цель: НЕ дать выполнить произвольный JS/HTML-tricks внутри WebView.
+            Мы оставляем базовую разметку и стили, но:
+            - вырезаем опасные теги (script/iframe/object/embed/...),
+            - вырезаем on* обработчики,
+            - блокируем javascript:/vbscript:/data:text/html,
+            - вычищаем @import и опасные url() из style/style-атрибутов.
+            </summary>
+        </member>
+        <member name="M:EREAD.Services.IProgressSaveDebouncer.Submit(EREAD.Models.LibraryBook)">
+            <summary>
+            Поставить сохранение прогресса в дебаунс-очередь.
+            Должно быть максимально "легким" и не блокировать UI.
+            </summary>
+        </member>
+        <member name="M:EREAD.Services.IProgressSaveDebouncer.FlushAsync(System.String)">
+            <summary>
+            Форсировать сохранение накопленного прогресса по книге (сброс дебаунса).
+            </summary>
+        </member>
+        <member name="M:EREAD.ViewModels.LibraryViewModel.ReloadAsync">
+            <summary>
+            Перезагрузка библиотеки с диска (нужно, чтобы обновлялся прогресс после возврата из ридера).
+            </summary>
+        </member>
+        <member name="T:EREAD.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="EREAD.Views.LibraryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:EREAD.ViewModels"
+             Title="Библиотека"
+             BackgroundColor="{DynamicResource PageBackgroundColor}"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <!-- Liquid-glass FAB -->
+        <LinearGradientBrush x:Key="FabGlassLight" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F2FFFFFF" Offset="0.0" />
+            <GradientStop Color="#CFFFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="FabGlassDark" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#2AFFFFFF" Offset="0.0" />
+            <GradientStop Color="#16FFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Resources>
+
+    <AbsoluteLayout BackgroundColor="Transparent">
+
+        <!-- Основной контент -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              RowDefinitions="Auto,*"
+              Padding="16"
+              RowSpacing="12">
+
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Grid.RowSpan="2" Spacing="2">
+                    <Label Text="EREAD"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource PrimaryTextColor}" />
+                    <Label Text="{Binding Status}"
+                           FontSize="12"
+                           TextColor="{DynamicResource SecondaryTextColor}" />
+                </VerticalStackLayout>
+
+                <Label Grid.Column="1"
+                       Grid.Row="0"
+                       Text="Сортировка"
+                       FontSize="12"
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       HorizontalTextAlignment="End" />
+
+                <Picker Grid.Column="1"
+                        Grid.Row="1"
+                        Title="Сортировка"
+                        ItemsSource="{Binding SortOptions}"
+                        SelectedItem="{Binding SelectedSortOption}"
+                        TextColor="{DynamicResource PrimaryTextColor}"
+                        BackgroundColor="{DynamicResource SurfaceColor}" />
+            </Grid>
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Books}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     HorizontalItemSpacing="12"
+                                     VerticalItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <SwipeView>
+
+                            <SwipeView.LeftItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="Открыть"
+                                               BackgroundColor="{DynamicResource SurfaceColor}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}, Path=OpenBookCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem Text="Удалить"
+                                               BackgroundColor="{DynamicResource DangerColor}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}, Path=DeleteBookCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border StrokeThickness="1"
+                                    Stroke="{DynamicResource CardBorderColor}"
+                                    BackgroundColor="{DynamicResource CardBackgroundColor}"
+                                    Padding="10"
+                                    StrokeShape="RoundRectangle 14">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LibraryViewModel}}, Path=OpenBookCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <Grid RowDefinitions="Auto,Auto"
+                                      RowSpacing="10">
+
+                                    <Border Grid.Row="0"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{DynamicResource SurfaceColor}"
+                                            StrokeShape="RoundRectangle 12"
+                                            HeightRequest="220">
+
+                                        <Grid>
+                                            <Image Source="{Binding CoverImage}"
+                                                   Aspect="AspectFill" />
+
+                                            <Border IsVisible="{Binding HasProgress}"
+                                                    VerticalOptions="End"
+                                                    HorizontalOptions="Fill"
+                                                    BackgroundColor="#66000000"
+                                                    StrokeThickness="0"
+                                                    Padding="8,4">
+                                                <Label Text="{Binding ProgressText}"
+                                                       FontSize="11"
+                                                       TextColor="White" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Row="1" Spacing="2">
+                                        <Label Text="{Binding Title}"
+                                               FontSize="14"
+                                               FontAttributes="Bold"
+                                               TextColor="{DynamicResource PrimaryTextColor}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="2" />
+                                        <Label Text="{Binding Author}"
+                                               FontSize="12"
+                                               TextColor="{DynamicResource SecondaryTextColor}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1" />
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Border>
+
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+        <!-- Floating button: Add EPUB (liquid glass) -->
+        <Border
+            AbsoluteLayout.LayoutBounds="1,1,-1,-1"
+            AbsoluteLayout.LayoutFlags="PositionProportional"
+            Margin="0,0,22,140"
+            WidthRequest="62"
+            HeightRequest="62"
+            InputTransparent="False"
+            StrokeThickness="1"
+            Stroke="{AppThemeBinding Light=#33000000, Dark=#33FFFFFF}"
+            Background="{AppThemeBinding Light={StaticResource FabGlassLight}, Dark={StaticResource FabGlassDark}}"
+            StrokeShape="RoundRectangle 31">
+
+            <Border.Shadow>
+                <Shadow Radius="18" Opacity="0.24" Offset="0,10" />
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AddBookCommand}" />
+            </Border.GestureRecognizers>
+
+            <Label
+                Text="+"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Border>
+
+    </AbsoluteLayout>
+</ContentPage>

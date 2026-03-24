@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="EREAD" mvid="d4b3262c444c467ab642078b9e4d0fa5">
+  <java-to-managed>
+    <entry java-name="crc64e7c08e50edbf5070/MainActivity" managed-name="EREAD.MainActivity, EREAD" managed-type-token-id="33554447" />
+    <entry java-name="crc64e7c08e50edbf5070/MainApplication" managed-name="EREAD.MainApplication, EREAD" managed-type-token-id="33554448" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64e7c08e50edbf5070/MainActivity" managed-name="EREAD.MainActivity, EREAD" managed-type-token-id="33554447" />
+    <entry java-name="crc64e7c08e50edbf5070/MainApplication" managed-name="EREAD.MainApplication, EREAD" managed-type-token-id="33554448" />
+  </managed-to-java>
+</api>

@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             x:Name="RootPage"
+             x:Class="EREAD.Views.ReaderPage"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}">
+
+    <ContentPage.Resources>
+
+        <!-- Liquid glass brushes (под тему) -->
+        <LinearGradientBrush x:Key="GlassLight" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#E6FFFFFF" Offset="0.0" />
+            <GradientStop Color="#CCFFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassDark" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#CC1A1A1A" Offset="0.0" />
+            <GradientStop Color="#B31A1A1A" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <!-- Stronger glass -->
+        <LinearGradientBrush x:Key="GlassLightStrong" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F2FFFFFF" Offset="0.0" />
+            <GradientStop Color="#E6FFFFFF" Offset="1.0" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassDarkStrong" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#E61A1A1A" Offset="0.0" />
+            <GradientStop Color="#CC1A1A1A" Offset="1.0" />
+        </LinearGradientBrush>
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- TOP BAR (LIQUID GLASS) -->
+        <Border x:Name="TopBar"
+                Grid.Row="0"
+                Margin="12,10,12,6"
+                Padding="12,10,12,8"
+                StrokeThickness="1"
+                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                Background="{AppThemeBinding Light={StaticResource GlassLightStrong}, Dark={StaticResource GlassDarkStrong}}"
+                StrokeShape="RoundRectangle 22">
+
+            <Border.Shadow>
+                <Shadow Radius="18" Opacity="0.22" Offset="0,10" />
+            </Border.Shadow>
+
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="Auto,*,Auto"
+                  RowSpacing="2">
+
+                <!-- BACK -->
+                <Border Grid.RowSpan="2"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                        Background="{AppThemeBinding Light=#22FFFFFF, Dark=#18FFFFFF}"
+                        StrokeShape="RoundRectangle 14"
+                        HeightRequest="44"
+                        WidthRequest="44"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked" />
+                    </Border.GestureRecognizers>
+                    <Label Text="‹"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <!-- TITLE -->
+                <Label Grid.Row="0"
+                       Grid.Column="1"
+                       Text="{Binding BookTitle}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       VerticalOptions="End"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                       LineBreakMode="TailTruncation"
+                       MaxLines="1"/>
+
+                <!-- PAGE COUNTER -->
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding StatusText}"
+                       FontSize="12"
+                       Opacity="0.75"
+                       VerticalOptions="Start"
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                       LineBreakMode="NoWrap" />
+
+                <!-- DOTS -->
+                <Border Grid.RowSpan="2"
+                        Grid.Column="2"
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                        Background="{AppThemeBinding Light=#22FFFFFF, Dark=#18FFFFFF}"
+                        StrokeShape="RoundRectangle 14"
+                        HeightRequest="44"
+                        WidthRequest="44"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDotsClicked" />
+                    </Border.GestureRecognizers>
+                    <Label Text="⋯"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <!-- THIN PROGRESS -->
+                <ProgressBar Grid.Row="2"
+                             Grid.ColumnSpan="3"
+                             HeightRequest="2"
+                             Margin="0,8,0,0"
+                             Progress="{Binding ReadingProgress}"
+                             BackgroundColor="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                             ProgressColor="{DynamicResource AccentColor}" />
+            </Grid>
+        </Border>
+
+        <!-- READER -->
+        <Grid Grid.Row="1">
+            <WebView x:Name="ReaderWebView"
+                     Source="{Binding WebSource}"
+                     BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#000000}" />
+
+            <!-- Scrim for popup (sheet) -->
+            <BoxView x:Name="SheetScrim"
+                     IsVisible="False"
+                     Opacity="0"
+                     BackgroundColor="{AppThemeBinding Light=#3A000000, Dark=#52000000}" />
+
+            <!-- Bottom Sheet (LIQUID GLASS) -->
+            <Border x:Name="BottomSheet"
+                    VerticalOptions="End"
+                    Background="{AppThemeBinding Light={StaticResource GlassLightStrong}, Dark={StaticResource GlassDarkStrong}}"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                    StrokeShape="RoundRectangle 22,22,0,0"
+                    HeightRequest="140"
+                    IsVisible="False">
+
+                <Border.Shadow>
+                    <Shadow Radius="22" Opacity="0.25" Offset="0,12" />
+                </Border.Shadow>
+
+                <Grid RowDefinitions="28,*"
+                      Padding="14,10,14,14"
+                      RowSpacing="10">
+
+                    <!-- HANDLE -->
+                    <Grid x:Name="SheetHandle" Grid.Row="0">
+                        <Border StrokeThickness="0"
+                                Background="{AppThemeBinding Light=#66000000, Dark=#66FFFFFF}"
+                                StrokeShape="RoundRectangle 999"
+                                HeightRequest="6"
+                                WidthRequest="56"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Two columns: TOC | DESIGN -->
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+
+                        <!-- LEFT: TOC -->
+                        <Border Grid.Column="0"
+                                StrokeThickness="1"
+                                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                Background="{AppThemeBinding Light=#10FFFFFF, Dark=#0EFFFFFF}"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="10">
+
+                            <ScrollView>
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label Text="Содержание"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                    <CollectionView ItemsSource="{Binding TocItems}"
+                                                    SelectionMode="None">
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border StrokeThickness="1"
+                                                        Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                                        Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                                                        StrokeShape="RoundRectangle 14"
+                                                        Padding="10,8"
+                                                        Margin="0,0,0,10">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GoToTocItemCommand}"
+                                                            CommandParameter="{Binding .}" />
+                                                    </Border.GestureRecognizers>
+
+                                                    <Grid ColumnDefinitions="*,Auto">
+                                                        <Label Text="{Binding Title}"
+                                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                               FontSize="13"
+                                                               LineBreakMode="TailTruncation" />
+                                                        <Label Grid.Column="1"
+                                                               Text="{Binding DisplayIndex}"
+                                                               Opacity="0.6"
+                                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                               FontSize="12"
+                                                               VerticalOptions="Center" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+
+                                </VerticalStackLayout>
+                            </ScrollView>
+                        </Border>
+
+                        <!-- RIGHT: DESIGN -->
+                        <Border Grid.Column="1"
+                                StrokeThickness="1"
+                                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                Background="{AppThemeBinding Light=#10FFFFFF, Dark=#0EFFFFFF}"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="10">
+
+                            <ScrollView>
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Label Text="Дизайн"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                    <!-- Background (horizontal scroll) -->
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="Фон"
+                                               FontAttributes="Bold"
+                                               FontSize="12"
+                                               Opacity="0.75"
+                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                        <ScrollView Orientation="Horizontal"
+                                                    HorizontalScrollBarVisibility="Never">
+                                            <HorizontalStackLayout Spacing="10">
+                                                <Border Background="#FFFFFF" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnBgWhiteClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#000000" Stroke="{DynamicResource AccentColor}" StrokeThickness="2" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnBgBlackClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#121212" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnBgDarkClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#F7F3E9" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnBgSepiaClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                            </HorizontalStackLayout>
+                                        </ScrollView>
+                                    </VerticalStackLayout>
+
+                                    <!-- Text color (horizontal scroll) -->
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="Цвет текста"
+                                               FontAttributes="Bold"
+                                               FontSize="12"
+                                               Opacity="0.75"
+                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                        <ScrollView Orientation="Horizontal"
+                                                    HorizontalScrollBarVisibility="Never">
+                                            <HorizontalStackLayout Spacing="10">
+                                                <Border Background="#FFFFFF" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnTextWhiteClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#EDEDED" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnTextSoftWhiteClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#000000" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnTextBlackClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                                <Border Background="#2B2B2B" StrokeShape="RoundRectangle 12" HeightRequest="34" WidthRequest="34">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnTextDarkClicked"/>
+                                                    </Border.GestureRecognizers>
+                                                </Border>
+                                            </HorizontalStackLayout>
+                                        </ScrollView>
+                                    </VerticalStackLayout>
+
+                                    <!-- Font size (numeric chips) -->
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="Размер"
+                                               FontAttributes="Bold"
+                                               FontSize="12"
+                                               Opacity="0.75"
+                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                        <ScrollView Orientation="Horizontal"
+                                                    HorizontalScrollBarVisibility="Never">
+                                            <CollectionView x:Name="FontSizeList"
+                                                            ItemsSource="{Binding FontSizeOptions}"
+                                                            SelectionMode="Single"
+                                                            SelectionChanged="OnFontSizeOptionChanged">
+                                                <CollectionView.ItemsLayout>
+                                                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8"/>
+                                                </CollectionView.ItemsLayout>
+
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border StrokeThickness="1"
+                                                                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                                                Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                                                                StrokeShape="RoundRectangle 14"
+                                                                Padding="10,6">
+                                                            <Label Text="{Binding .}"
+                                                                   FontAttributes="Bold"
+                                                                   FontSize="13"
+                                                                   TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                                   HorizontalOptions="Center"
+                                                                   VerticalOptions="Center"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+                                            </CollectionView>
+                                        </ScrollView>
+                                    </VerticalStackLayout>
+
+                                    <!-- Font dropdown -->
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="Шрифт"
+                                               FontAttributes="Bold"
+                                               FontSize="12"
+                                               Opacity="0.75"
+                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}" />
+
+                                        <Border StrokeThickness="1"
+                                                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                                Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                                                StrokeShape="RoundRectangle 14"
+                                                Padding="10,8">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnFontDropdownClicked"/>
+                                            </Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Label Text="{Binding SelectedFontName}"
+                                                       TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                       LineBreakMode="TailTruncation"/>
+                                                <Label Grid.Column="1"
+                                                       Text="▾"
+                                                       Opacity="0.75"
+                                                       TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                       VerticalOptions="Center"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border x:Name="FontDropdown"
+                                                IsVisible="False"
+                                                StrokeThickness="1"
+                                                Stroke="{AppThemeBinding Light=#22000000, Dark=#22FFFFFF}"
+                                                Background="{AppThemeBinding Light=#14FFFFFF, Dark=#10FFFFFF}"
+                                                StrokeShape="RoundRectangle 14"
+                                                Padding="10">
+                                            <CollectionView ItemsSource="{Binding Fonts}"
+                                                            SelectionMode="Single"
+                                                            SelectionChanged="OnFontSelectionChanged">
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Label Text="{Binding DisplayName}"
+                                                               TextColor="{AppThemeBinding Light=#111111, Dark=#FFFFFF}"
+                                                               Padding="6"
+                                                               FontSize="14"/>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+                                            </CollectionView>
+                                        </Border>
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+                            </ScrollView>
+                        </Border>
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

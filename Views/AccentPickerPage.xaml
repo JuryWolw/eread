@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="EREAD.Views.AccentPickerPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Акцент"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+
+        <!-- Top bar -->
+        <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+            <Button Text="✕"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    Padding="0"
+                    CornerRadius="22"
+                    BackgroundColor="{DynamicResource SurfaceColor}"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnCancelClicked" />
+
+            <Label Grid.Column="1"
+                   Text="Выбор акцента"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource PrimaryTextColor}"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"/>
+
+            <Button Grid.Column="2"
+                    Text="Сброс"
+                    Padding="12,8"
+                    CornerRadius="14"
+                    BackgroundColor="{DynamicResource SurfaceColor}"
+                    TextColor="{DynamicResource PrimaryTextColor}"
+                    Clicked="OnResetClicked"/>
+        </Grid>
+
+        <!-- Base 8 -->
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+            <Label Text="Базовые"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource SecondaryTextColor}" />
+
+            <CollectionView ItemsSource="{Binding BaseColors}"
+                            SelectionMode="None"
+                            ItemsLayout="HorizontalList"
+                            HorizontalScrollBarVisibility="Never">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="{DynamicResource CardBorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="{Binding Color}"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0"
+                                Margin="0,0,10,0"
+                                WidthRequest="56"
+                                HeightRequest="56">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PickColorCommand}"
+                                                      CommandParameter="{Binding Hex}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- All palette -->
+        <VerticalStackLayout Grid.Row="2" Spacing="8">
+            <Label Text="Палитра"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource SecondaryTextColor}" />
+
+            <CollectionView ItemsSource="{Binding AllColors}"
+                            SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <!-- ✅ ВАЖНО: Orientation обязателен -->
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="6"
+                                     HorizontalItemSpacing="10"
+                                     VerticalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="{DynamicResource CardBorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="{Binding Color}"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="0"
+                                WidthRequest="44"
+                                HeightRequest="44">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PickColorCommand}"
+                                                      CommandParameter="{Binding Hex}"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
